@@ -16,9 +16,11 @@ function LoginForm(props) {
 
       setPage('authors')
       console.log(`success login of ${username}!`)
+      props.setNotification('success login')
     },
     onError: (error) => {
-      alert(error.message)
+      console.error(error.message)
+      props.setNotification(`login failed: ${error.message}`)
     }
   })
 
@@ -34,19 +36,24 @@ function LoginForm(props) {
   return (
     <form onSubmit={handleLogin}>
       <div>
-        username 
-        <input
-          value={username}
-          onChange={({ target }) => setUsername(target.value)}
-        />
+        <label>
+          username 
+          <input
+            value={username}
+            onChange={({ target }) => setUsername(target.value)}
+            />
+        </label>
       </div>
+
       <div>
-        password 
-        <input
-          type='password'
-          value={password}
-          onChange={({ target }) => setPassword(target.value)}
-        />
+        <label>
+          password 
+          <input
+            type='password'
+            value={password}
+            onChange={({ target }) => setPassword(target.value)}
+          />
+        </label>
       </div>
 
       <button type='submit'>Login</button>

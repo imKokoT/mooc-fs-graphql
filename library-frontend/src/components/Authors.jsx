@@ -11,7 +11,10 @@ const Authors = (props) => {
     skip: !props.show
   })
   const [editAuthorMutation] = useMutation(EDIT_AUTHOR, {
-    onError: (error) => alert(error.message),
+    onError: (error) => {
+      console.error(error.message)
+      props.setNotification(error.message)
+    },
     refetchQueries: [{ query: ALL_AUTHORS }]
   })
   
@@ -34,6 +37,7 @@ const Authors = (props) => {
 
     await editAuthorMutation({ variables: {name: selectedAuthor, setBornTo: parseInt(newBirthYear)} })
     console.log(`updated author ${selectedAuthor}`)
+    props.setNotification(`updated author ${selectedAuthor}`)
 
     setNewBirthYear('')
   }
@@ -59,30 +63,37 @@ const Authors = (props) => {
       </table>
     
       {/* edit birth date */}
-      
-      <h3>Edit an author</h3>
-      <form onSubmit={updateBirthYear}>
-        
+      { props.token &&
         <div>
-          author
-          <select value={selectedAuthorId} onChange={({ target }) => setSelectedAuthorId(target.value)}>
-            {authors.map((a) => (
-              <option key={a.id} value={a.id}>{a.name}</option>
-            ))}
-          </select>
+          <h3>Set birthyear</h3>
+          
+          <form onSubmit={updateBirthYear}>
+            
+            <div>
+              <label>
+                author
+                <select name='name' value={selectedAuthorId} onChange={({ target }) => setSelectedAuthorId(target.value)}>
+                  {authors.map((a) => (
+                    <option key={a.id} value={a.id}>{a.name}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            
+            <div>
+              <label>
+                born
+                <input type="number" 
+                      value={newBirthYear} 
+                      onChange={({ target }) => setNewBirthYear(target.value)}
+                />
+              </label>
+            </div>
+            
+            <button type="submit">update author</button>
+          </form>
         </div>
-        
-        <div>
-          birth year
-          <input type="number" 
-                value={newBirthYear} 
-                onChange={({ target }) => setNewBirthYear(target.value)}
-          />
-        </div>
-        
-        <button type="submit">update info</button>
-
-      </form>
+      }
     </div>
   )
 }

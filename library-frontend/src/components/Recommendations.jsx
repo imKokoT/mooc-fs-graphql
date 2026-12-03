@@ -26,7 +26,7 @@ const Recommendations = (props) => {
     <div>
       <h2>Recommendations</h2>
 
-      <p>There is some recommendations for your favorite genre <b>{me.data?.me?.favoriteGenre}</b></p>
+      <p>books in your favorite genre <b>{me.data?.me?.favoriteGenre}</b></p>
 
       {/* books view */}
       <table>
@@ -42,7 +42,9 @@ const Recommendations = (props) => {
               <td>{a.title}</td>
               <td>{a.author.name}</td>
               <td>{a.published}</td>
-              <td>{a.genres.join(', ')}</td>
+
+              {/* ok no genres column... */}
+              {/* <td>{a.genres.join(', ')}</td> */}
             </tr>
           ))}
         </tbody>

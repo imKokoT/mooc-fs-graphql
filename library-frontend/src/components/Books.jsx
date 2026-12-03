@@ -27,7 +27,7 @@ const Books = (props) => {
 
       {/* sorting tab */}
       <div>
-        <span>current filter: <b>{genreFilter}</b></span>
+        <span>in genre <b>{genreFilter}</b></span>
         <div>
           <button onClick={() => setGenreFilter('all genres')}>all genres</button>
           <button onClick={() => setGenreFilter('agile')}>agile</button>

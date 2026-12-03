@@ -9,6 +9,7 @@ import Recommendations from './components/Recommendations'
 
 const App = () => {
   const [token, setToken] = useState(localStorage.getItem('library-user-token'))
+  const [notification, setNotification] = useState(null)
 
   const [page, setPage] = useState('authors')
   const client = useApolloClient()
@@ -21,6 +22,12 @@ const App = () => {
 
   return (
     <div>
+      {notification &&
+        <div>
+          {notification}    
+        </div>
+      }
+
       <div>
         <button onClick={() => setPage('authors')}>authors</button>
         <button onClick={() => setPage('books')}>books</button>
@@ -31,15 +38,15 @@ const App = () => {
         {token && <button onClick={onLogout}>logout</button>}
       </div>
 
-      <Authors show={page === 'authors'} />
+      <Authors show={page === 'authors'} setNotification={setNotification} token={token} />
 
       <Books show={page === 'books'} />
 
-      <NewBook show={page === 'add'} setPage={setPage} />
+      <NewBook show={page === 'add'} setPage={setPage} setNotification={setNotification} />
 
       <Recommendations show={page === 'recommendations'} />
 
-      <LoginForm show={page === 'login'} setToken={setToken} setPage={setPage} />
+      <LoginForm show={page === 'login'} setToken={setToken} setPage={setPage} setNotification={setNotification} />
     </div>
   )
 }
