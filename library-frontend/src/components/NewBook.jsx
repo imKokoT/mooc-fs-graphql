@@ -15,7 +15,10 @@ const NewBook = (props) => {
       {query: ALL_AUTHORS},
       {query: ALL_BOOKS}
     ],
-    onError: (error) => console.error(error.message)
+    onError: (error) => {
+      console.error(error.message)
+      alert(error.message)
+    }
   })
 
   if (!props.show) {
@@ -25,9 +28,10 @@ const NewBook = (props) => {
   const submit = async (event) => {
     event.preventDefault()
 
-    addBookMutation({ variables: {title, published: parseInt(published), author, genres}})
+    await addBookMutation({ variables: {title, published: parseInt(published), author, genres}})
 
     console.log('added book successfully')
+    props.setPage('books')
 
     setTitle('')
     setPublished('')
