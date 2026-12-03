@@ -26,13 +26,13 @@ const Authors = (props) => {
   const authors = authorsQuery.data.allAuthors
   const selectedAuthor = authors.find(a => a.id === selectedAuthorId)?.name ?? authors[0].name
   
-  const updateBirthYear = (event) => {
+  const updateBirthYear = async (event) => {
     event.preventDefault()
     
     if (authors.length === 0)
       return
 
-    editAuthorMutation({ variables: {name: selectedAuthor, setBornTo: parseInt(newBirthYear)} })
+    await editAuthorMutation({ variables: {name: selectedAuthor, setBornTo: parseInt(newBirthYear)} })
     console.log(`updated author ${selectedAuthor}`)
 
     setNewBirthYear('')
